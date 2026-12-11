@@ -205,11 +205,11 @@ app.post('/api/v1/track', async (req, res) => {
 
 async function recordEvent({ email, kind, req, linkId = null, client = null, confidence = null, note = null }) {
   if (!email || Number(email.opted_out) === 1) return;
-  await run(`INSERT INTO events (id, email_id, kind, ts, ua, ip_hash, referer, link_id, client, note)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  await run(`INSERT INTO events (id, email_id, kind, ts, ua, ip_hash, referer, link_id, client, confidence, note)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [newId('evt'), email.id, kind, Date.now(), String(req.get('user-agent') || '').slice(0, 400),
       hashIp(clientIp(req)), String(req.get('referer') || '').slice(0, 400), linkId, client,
-      note ? `${note}${confidence ? ' (' + confidence + ')' : ''}` : confidence]);
+      confidence, note]);
 }
 
 app.get('/p/:id.gif', async (req, res) => {

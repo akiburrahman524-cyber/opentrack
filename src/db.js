@@ -45,6 +45,7 @@ const SCHEMA = [
     referer TEXT,
     link_id TEXT,
     client TEXT,
+    confidence TEXT,
     note TEXT
   )`,
   `CREATE INDEX IF NOT EXISTS idx_events_email ON events (email_id, ts)`,
@@ -70,6 +71,12 @@ export async function initDb() {
     sqlite = new DatabaseSync(p);
   }
   for (const stmt of SCHEMA) await exec(stmt);
+  // Migration for databases created before the confidence column existed.
+  try {
+    await exec('ALTER TABLE events ADD COLUMN confidence TEXT');
+  } catch {
+    /* column already present */
+  }
   return pool ? 'postgres' : 'sqlite';
 }
 

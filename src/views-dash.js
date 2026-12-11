@@ -153,13 +153,13 @@ export function docsPage({ account }) {
   <h2>Install the extension</h2>
   <h3>Firefox</h3>
   <ol>
-    <li>Download <code>opentrack-firefox.xpi</code> from the link on this page.</li>
+    <li>Download <a href="/downloads/opentrack-firefox.xpi">opentrack-firefox.xpi</a>.</li>
     <li>Open Firefox, go to <code>about:addons</code>, click the gear icon, choose "Install Add-on From File" and pick the file. A signed add-on installs like any store add-on.</li>
     <li>Open Gmail, click the OpenTrack icon, paste your API key, save.</li>
   </ol>
   <h3>Chrome, Edge, Brave</h3>
   <ol>
-    <li>Download and unzip <code>opentrack-chrome.zip</code>.</li>
+    <li>Download <a href="/downloads/opentrack-chrome.zip">opentrack-chrome.zip</a> and unzip it.</li>
     <li>Open <code>chrome://extensions</code>, turn on Developer mode, click "Load unpacked", and choose the unzipped folder.</li>
     <li>Open Gmail, click the OpenTrack icon, paste your API key, save.</li>
   </ol>

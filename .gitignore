@@ -1,5 +1,6 @@
 node_modules/
 data/
-build/
+build/chrome/
+build/firefox/
 *.log
 .env
