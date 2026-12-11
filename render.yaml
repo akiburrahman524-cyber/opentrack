@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: opentrack
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: FREE_MONTHLY_CAP
+        value: "50"
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: IP_SALT
+        generateValue: true

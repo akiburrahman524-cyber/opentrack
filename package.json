@@ -1,0 +1,17 @@
+{
+  "name": "opentrack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenTrack - email open and click tracking for Gmail, with honest limits",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "PORT=8787 node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
+  }
+}
